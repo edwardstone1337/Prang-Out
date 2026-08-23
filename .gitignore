@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Local-only font sources. Only the subset webfont in assets/fonts/ ships.
+assets/Geared/
+
+# Tooling scratch
+.gen/
+.playwright-mcp/
+*.local.*
