@@ -54,6 +54,14 @@ python3 -m http.server 5500
 No test suite. Verify by eye at 320px, 390px and 1440px, and check the page
 still fits one screen on desktop.
 
+## Analytics
+
+GA4 `G-7Z2CD46XC6` — its own property, deliberately not the portfolio's
+`G-6MPMYG36LE`. The tag is inline in `<head>` in `index.html`, following the
+canonical pattern in the portfolio repo's `docs/analytics-tagging.md`.
+
+Any new public page needs the same snippet. No consent banner currently.
+
 ## Deployment and domains
 
 Vercel project `prang-out` (team "Edward's projects"), linked to
@@ -111,3 +119,4 @@ page: if you reorder or reword the memorial, regenerate it.
 - Update `CHANGELOG.md` for anything user-visible
 - Regenerate `assets/img/og.png` if the memorial copy or order changes
 - Never commit the Geared `.ttf` sources — only the subset `.woff2`
+- Any new public page carries the GA4 snippet

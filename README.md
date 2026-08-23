@@ -75,6 +75,18 @@ Vercel project `prang-out`, linked to this repo. **Any push to `main` deploys to
 production automatically.** There is no build step; Vercel serves the files as
 they are. `vercel.json` supplies caching and security headers.
 
+## Analytics
+
+Google Analytics 4, measurement ID **`G-7Z2CD46XC6`** (property "Prang Out",
+separate from the portfolio's property so the reports stay clean).
+
+The tag sits in `<head>` in `index.html`. There is one page, so there is one
+snippet — if a second page is ever added, it needs the same tag.
+
+No consent banner, matching the pattern on edwardstone.design. Worth revisiting
+if the site ever grows beyond a memorial page, since GA4 sets cookies and most
+of the audience is UK-based.
+
 ## Domains
 
 The canonical hostname is **www.prangout.com**. Everything else should end up

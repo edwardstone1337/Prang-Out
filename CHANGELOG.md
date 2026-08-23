@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] — 2026-08-23
+
+### Added
+
+- Google Analytics 4 (`G-7Z2CD46XC6`), on its own property rather than the
+  portfolio's, so prangout.com traffic reports separately
+
 ## [1.0.1] — 2026-08-23
 
 ### Changed
