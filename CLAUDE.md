@@ -54,6 +54,53 @@ python3 -m http.server 5500
 No test suite. Verify by eye at 320px, 390px and 1440px, and check the page
 still fits one screen on desktop.
 
+## Deployment and domains
+
+Vercel project `prang-out` (team "Edward's projects"), linked to
+`edwardstone1337/Prang-Out`. Pushes to `main` deploy to production. No build
+step — Vercel serves the repo as-is.
+
+Canonical hostname is **www.prangout.com**. `prangout.com` redirects to it.
+`www.prangout.com.au` serves a second copy, which is fine because every page
+carries a canonical tag pointing at the `.com`. `prangout.net` is owned but
+unconfigured, still on registrar parking.
+
+Registrar for all three is GoDaddy, on GoDaddy nameservers. DNS is per-domain.
+
+**Attaching a domain takes two steps and both are required:** add the `A` record
+at GoDaddy, *and* add the domain in the Vercel project. Doing only the DNS half
+produces a plain-text 404 with `X-Vercel-Error: DEPLOYMENT_NOT_FOUND`. That is
+Vercel saying "I received the request but no project claims this hostname" — it
+is not a DNS fault. Do not re-edit records when you see it.
+
+Never hardcode or copy Vercel's apex IP; it is account-specific and changes.
+Read it from the Vercel dashboard each time.
+
+After a DNS change, expect a window where the name resolves but HTTPS fails
+while Let's Encrypt provisions. Retry a few times before investigating.
+
+## Regenerating assets
+
+Neither of these runs in CI — they are one-off scripts, and the generated files
+are committed. Both need a local server (`python3 -m http.server 5500`) plus a
+headless browser to rasterise, and `fonttools` / `pillow` in a throwaway venv.
+
+**The favicons.** Render `assets/img/logo/prang-out-mark.svg` on white at 4×
+(2048px), flood fill inward from the image border treating near-pure white
+(>=250) as background, set every filled pixel transparent and everything else
+fully opaque, trim to the alpha bounding box, pad ~6%, then downsample with
+LANCZOS to 16/32/192/512 plus a 16/32/48 `.ico`. The 4× render matters: the
+downsample is what produces smooth alpha edges. The apple touch icon is the same
+mark composited on an opaque white plate, because iOS composites transparency
+onto black.
+
+**The webfont.** `fontTools.subset` on the Geared Slab Bold source with
+`--flavor=woff2` and the Latin range. Source `.ttf` files live outside the repo.
+
+**The OG card.** A standalone HTML page reusing `tokens.css` and `style.css`,
+screenshotted at 1200x630 into `assets/img/og.png`. Keep it in step with the
+page: if you reorder or reword the memorial, regenerate it.
+
 ## Rules
 
 - No frameworks, no build tools, no npm
@@ -62,3 +109,5 @@ still fits one screen on desktop.
 - `prefers-reduced-motion` is respected everywhere
 - Keep the page to one screen on desktop while the archive is empty
 - Update `CHANGELOG.md` for anything user-visible
+- Regenerate `assets/img/og.png` if the memorial copy or order changes
+- Never commit the Geared `.ttf` sources — only the subset `.woff2`

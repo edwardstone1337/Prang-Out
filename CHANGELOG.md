@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] — 2026-08-23
+
+### Changed
+
+- Documented deployment, the domain map, and the two-step process for attaching
+  a domain (DNS *and* Vercel project), including the `DEPLOYMENT_NOT_FOUND`
+  failure mode that looks like a DNS fault but is not
+- Documented how to regenerate the favicons, the subset webfont and the OG card
+
 ## [1.0.0] — 2026-08-23
 
 ### Added

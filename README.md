@@ -71,4 +71,54 @@ The grid appears automatically on the next load. Nothing else to change.
 
 ## Deployment
 
-Deployed on Vercel from `main`. Any push to `main` goes live.
+Vercel project `prang-out`, linked to this repo. **Any push to `main` deploys to
+production automatically.** There is no build step; Vercel serves the files as
+they are. `vercel.json` supplies caching and security headers.
+
+## Domains
+
+The canonical hostname is **www.prangout.com**. Everything else should end up
+there or say so with a canonical tag.
+
+| Hostname | Behaviour |
+| --- | --- |
+| `www.prangout.com` | The site. This is canonical. |
+| `prangout.com` | Redirects to `www.prangout.com` |
+| `www.prangout.com.au` | Serves its own copy of the site |
+| `prangout.com.au` | Redirects to `www.prangout.com.au` |
+| `prangout.net` | Not configured — still on registrar parking |
+
+`.com.au` serving a second copy rather than redirecting is deliberate-ish and
+harmless: every page carries `<link rel="canonical" href="https://www.prangout.com/">`,
+so search engines treat the `.com` as authoritative. If you would rather it
+bounced, set it to redirect in Vercel and nothing in this repo needs to change.
+
+All three domains are registered at **GoDaddy**, using GoDaddy nameservers
+(`*.domaincontrol.com`). DNS is per-domain — there is no shared zone, so each
+domain you want live needs its own records.
+
+### Pointing another domain at the site
+
+Two separate steps, and **both are required**:
+
+1. **DNS, at GoDaddy.** Delete the parking `A` records for `@` first or they
+   conflict, then add an `A` record on `@` pointing at Vercel's IP. Leave `www`
+   as a `CNAME` to `@` (GoDaddy's default — it works), or point it at
+   `cname.vercel-dns.com`, which Vercel prefers.
+
+2. **Vercel.** Add the domain under the project's Settings → Domains.
+
+If you do only step 1, the request reaches Vercel but Vercel does not know which
+project owns the hostname, and you get a plain-text `404` with
+`X-Vercel-Error: DEPLOYMENT_NOT_FOUND`. That error means "DNS is right, the
+domain is not attached" — it is not a DNS problem, so do not go back and fiddle
+with records.
+
+> **Do not copy an IP address out of this file.** Vercel's apex IP is
+> account-specific and it changes. Read the value Vercel shows you when you add
+> the domain. (This project was briefly misconfigured by trusting a documented
+> IP that was correct in general and wrong for this account.)
+
+Certificates are issued by Let's Encrypt automatically once DNS resolves.
+Expect a few minutes where the hostname resolves but HTTPS fails — that is
+provisioning, not a fault. Retry before debugging.
